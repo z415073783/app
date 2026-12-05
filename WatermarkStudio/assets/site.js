@@ -39,6 +39,9 @@
   apply(pick(), false);
 
   document.addEventListener('DOMContentLoaded', function () {
+    // The initial call runs while parsing <head>, before the button exists.
+    apply(document.documentElement.getAttribute('data-lang') || 'en', false);
+
     var btn = document.querySelector('.lang-switch');
     if (!btn) return;
     btn.addEventListener('click', function () {
