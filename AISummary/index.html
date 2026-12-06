@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>余墨 - AI 笔记与智能总结</title>
     <meta name="description" content="余墨官方站：AI 笔记、周期总结、待办清单与写作统计。iPhone / iPad 版可在 App Store 获取，Android 版可直接下载 APK 安装，两端可通过 WebDAV 同步互通。">
+    <meta name="apple-itunes-app" content="app-id=6801884321">
     <link rel="icon" href="assets/icon.png">
     <style>
         * {
@@ -147,6 +148,15 @@
         .hero-btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.75); }
         .hero-btn.ghost:hover { background: rgba(255,255,255,.14); }
         .hero-meta { margin-top: 14px; font-size: 13px; opacity: .88; }
+        .hero-btn svg, .dl-btn svg { width: 18px; height: 18px; flex: 0 0 auto; }
+        .ios-hint {
+            text-align: center; font-size: 14px; color: #666;
+            background: #f0e8fb; border-radius: 10px; padding: 12px 16px;
+            margin-bottom: 18px;
+        }
+        .ios-hint a { color: #6e2e9e; font-weight: 600; }
+        .dl-alt { margin-top: 14px; font-size: 13px; color: #777; }
+        .dl-alt a { color: #6e2e9e; }
         .download-card {
             background: #fff;
             border-radius: 16px;
@@ -205,6 +215,10 @@
         <div class="app-name">余墨</div>
         <div class="slogan">AI 驱动的笔记、总结与待办，让记录更有价值</div>
         <div class="hero-actions">
+            <a class="hero-btn primary" href="https://apps.apple.com/app/id6801884321">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01M12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25"/></svg>
+                App Store 下载
+            </a>
             <a class="hero-btn primary" href="#download">↓ 下载 Android 版</a>
             <a class="hero-btn ghost" href="zh-Hans/support">使用帮助</a>
         </div>
@@ -219,6 +233,7 @@
         </p>
 
         <h2 class="section-title" id="download">下载安装</h2>
+        <p class="ios-hint">用 iPhone 或 iPad？<a href="https://apps.apple.com/app/id6801884321">在 App Store 下载余墨</a>，无需下载安装包。下面是 Android 版。</p>
         <div class="download-card">
             <img src="assets/icon.png" alt="余墨应用图标">
             <div>
@@ -232,6 +247,7 @@
             <div class="download-action">
                 <a class="dl-btn" href="assets/download/aisummary-1.0.0.apk" type="application/vnd.android.package-archive" download>↓ 下载 APK</a>
                 <p class="dl-hint">v1.0.0 · 官方签名 · 内测版默认开放 AI 功能额度，正式上架 Google Play 后将接入订阅</p>
+                <p class="dl-alt">iPhone / iPad 版：<a href="https://apps.apple.com/app/id6801884321">App Store 下载</a></p>
             </div>
         </div>
         <div class="install">
@@ -313,6 +329,7 @@
 
     <div class="footer">
         <div>
+            <a href="https://apps.apple.com/app/id6801884321">App Store</a>
             <a href="#download">Android 下载</a>
             <a href="zh-Hans/support">技术支持</a>
             <a href="zh-Hans/privacy">隐私政策</a>
