@@ -108,7 +108,9 @@ html[data-lang="en"] .lang-zh { display: none !important; }
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 84px 0 56px;
+  /* 只给上下内边距：用简写会覆盖 .wrap 的左右内边距，手机上长段落会贴边 */
+  padding-top: 84px;
+  padding-bottom: 56px;
   text-align: center;
   /* faint repeating watermark behind the hero — on brand for a watermark app.
      Tiled as an SVG so no rotated text can be clipped at the section edges. */
@@ -157,10 +159,17 @@ html[data-lang="en"] .lang-zh { display: none !important; }
 
 .hero .meta {
   margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
   font-size: 13.5px;
   color: var(--muted);
   letter-spacing: .04em;
 }
+
+/* 每个条目单独成块，窄屏时在条目之间换行，而不是把「12 种语言」拆开 */
+.hero .meta > span { white-space: nowrap; }
 
 .cta-row {
   margin-top: 30px;
@@ -319,6 +328,111 @@ section { padding: 56px 0; }
   color: #e7e3da;
 }
 
+/* ── android download ───────────────────────────────────────────── */
+.android { padding-top: 10px; scroll-margin-top: 76px; }
+
+.android-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+
+.android-card .apk-info { flex: 1 1 340px; min-width: 0; }
+
+.android-card h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+
+.android-card .apk-info > p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 460px;
+}
+
+.android-card .specs {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.android-card .specs > span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.android-card .apk-action {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.android-card .apk-action .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.android-card .apk-action .btn svg { width: 17px; height: 17px; }
+
+.android-card .apk-action .hint {
+  margin-top: 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+.install {
+  margin: 22px 0 0;
+  padding: 22px 26px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+}
+
+.install h3 {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.install ol {
+  margin: 10px 0 0 20px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.install li { margin-top: 6px; }
+
+.install .checksum {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.install code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: rgba(13, 26, 43, .05);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
 /* ── footer ──────────────────────────────────────────────────────── */
 footer {
   border-top: 1px solid var(--line);
@@ -460,13 +574,18 @@ footer a:hover { color: var(--ink); text-decoration: underline; }
   body { font-size: 16px; }
   .topbar { padding: 12px 16px; }
   .topnav a { padding: 6px 8px; font-size: 13.5px; }
-  .hero { padding: 64px 0 40px; }
+  .hero { padding-top: 64px; padding-bottom: 40px; }
   .hero .app-icon { width: 88px; height: 88px; border-radius: 21px; }
   .features { grid-template-columns: 1fr; }
   .shots-row { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
   .band { padding: 34px 22px; border-radius: 20px; }
   section { padding: 44px 0; }
   .doc { padding-top: 34px; }
+  .android-card { padding: 22px 20px; border-radius: 20px; gap: 20px; }
+  .android-card .apk-action { width: 100%; }
+  .android-card .apk-action .btn { width: 100%; justify-content: center; }
+  .install { padding: 18px 18px; }
+  .install ol { margin-left: 18px; }
 }
 
 @media (prefers-color-scheme: dark) {

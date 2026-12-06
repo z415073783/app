@@ -22,6 +22,7 @@
   </a>
   <nav class="topnav">
     <a href="./"><span class="lang-zh">首页</span><span class="lang-en">Home</span></a>
+    <a href="index.html#android"><span class="lang-zh">下载</span><span class="lang-en">Download</span></a>
     <a href="support.html"><span class="lang-zh">支持</span><span class="lang-en">Support</span></a>
     <button class="lang-switch" type="button">English</button>
   </nav>
@@ -54,11 +55,11 @@
     <h2 id="photos">2. 照片、相机与相册权限</h2>
     <p>本应用只在你主动操作时访问照片，权限用途如下：</p>
     <ul>
-      <li><strong>读取相册（照片图库）：</strong>用于选择要加水印的照片、作为水印的 Logo，以及作为隐私打码区域的底图。你可以只勾选单张照片，本应用只会拿到你选中的那一张。</li>
-      <li><strong>写入相册：</strong>仅在点击「保存」时，把成品照片写回你的照片图库。</li>
+      <li><strong>读取相册（照片图库）：</strong>用于选择要加水印的照片、作为水印的 Logo，以及作为隐私打码区域的底图。你可以只勾选单张照片，本应用只会拿到你选中的那一张。Android 版通过系统照片选择器读取，同样只拿到你选中的图片，不会浏览整个相册。</li>
+      <li><strong>写入相册：</strong>仅在点击「保存」时，把成品照片写回你的照片图库（Android 上为 <code>Pictures/Watermark Studio</code>）。</li>
       <li><strong>相机：</strong>仅在你选择「拍照」作为素材来源时启用，拍下的照片直接进入编辑流程，不会上传。</li>
     </ul>
-    <p>以上权限都可以在 iOS「设置 → 水印工坊」中随时关闭；关闭后对应的入口将不可用，但本应用的其余功能不受影响。</p>
+    <p>以上权限都可以随时关闭：iOS 在「设置 → 水印工坊」，Android 在「设置 → 应用 → 水印工坊 → 权限」。关闭后对应的入口将不可用，但本应用的其余功能不受影响。</p>
 
     <h2 id="local">3. 只保存在你设备上的数据</h2>
     <p>下列数据保存在本应用的沙盒目录内，不会离开设备：</p>
@@ -83,7 +84,7 @@
 
     <h2 id="rights">7. 你的选择与权利</h2>
     <ul>
-      <li>在 iOS 设置中随时关闭相册或相机权限。</li>
+      <li>在 iOS 设置或 Android 应用权限中随时关闭相册或相机权限。</li>
       <li>在应用内删除任意预设，或直接卸载本应用以清空全部本地数据。</li>
       <li>若你所在地区（如欧盟 GDPR、加州 CCPA）赋予你访问、更正、删除或移植个人数据的权利：由于本应用不收集、不持有你的个人数据，这些权利天然得到满足；你仍可通过下方邮箱联系我们确认。</li>
     </ul>
@@ -120,11 +121,11 @@
     <h2 id="photos-en">2. Photo library and camera access</h2>
     <p>The App touches your photos only when you ask it to:</p>
     <ul>
-      <li><strong>Reading the photo library</strong> — to pick a photo to watermark, a logo to use as a watermark, or a base image for privacy masking. With limited access you may select a single photo, and the App receives only that photo.</li>
-      <li><strong>Writing to the photo library</strong> — only when you tap Save, to add the finished image back to your library.</li>
+      <li><strong>Reading the photo library</strong> — to pick a photo to watermark, a logo to use as a watermark, or a base image for privacy masking. With limited access you may select a single photo, and the App receives only that photo. On Android the App reads through the system photo picker, so again it receives only the images you select, not your whole library.</li>
+      <li><strong>Writing to the photo library</strong> — only when you tap Save, to add the finished image back to your library (<code>Pictures/Watermark Studio</code> on Android).</li>
       <li><strong>Camera</strong> — only when you choose to take a photo as source material; the shot goes straight into the editor and is never uploaded.</li>
     </ul>
-    <p>You can revoke any of these permissions at any time in iOS Settings → Watermark Studio. The related entry points then stop working; the rest of the App is unaffected.</p>
+    <p>You can revoke any of these permissions at any time — in iOS Settings → Watermark Studio, or on Android in Settings → Apps → Watermark Studio → Permissions. The related entry points then stop working; the rest of the App is unaffected.</p>
 
     <h2 id="local-en">3. Data kept on your device only</h2>
     <ul>
@@ -148,7 +149,7 @@
 
     <h2 id="rights-en">7. Your choices and rights</h2>
     <ul>
-      <li>Revoke photo or camera access anytime in iOS Settings.</li>
+      <li>Revoke photo or camera access anytime in iOS Settings or Android app permissions.</li>
       <li>Delete any preset inside the App, or uninstall it to wipe all local data.</li>
       <li>If your jurisdiction grants you rights to access, correct, delete, or port personal data (for example GDPR in the EU or CCPA in California): because the App neither collects nor holds personal data, those rights are satisfied by design. You are still welcome to write to us to confirm.</li>
     </ul>
