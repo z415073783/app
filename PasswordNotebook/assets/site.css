@@ -1,0 +1,657 @@
+/* Password Memory Master — site stylesheet
+   Shared by index.html and the app download page */
+
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #121a26;
+  --ink-soft: #3c4655;
+  --muted: #747d8a;
+  --line: #e6e1d8;
+  --navy: #0d1a2b;
+  --gold: #c99a4e;
+  --gold-soft: #f3e7d2;
+  --radius: 20px;
+  --shadow: 0 18px 48px -24px rgba(13, 26, 43, .38);
+  --max: 980px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+               "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* ── language visibility ─────────────────────────────────────────── */
+html[data-lang="zh"] .lang-en,
+html[data-lang="en"] .lang-zh { display: none !important; }
+
+/* ── top bar ─────────────────────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px max(20px, env(safe-area-inset-left)) 14px;
+  background: rgba(250, 248, 244, .82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(230, 225, 216, .7);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  font-size: 16px;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px -3px rgba(13, 26, 43, .5);
+}
+
+.topnav { display: flex; align-items: center; gap: 6px; }
+
+.topnav a {
+  text-decoration: none;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  border-radius: 9px;
+}
+
+.topnav a:hover { background: rgba(13, 26, 43, .05); color: var(--ink); }
+
+.lang-switch {
+  margin-left: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color .18s ease, color .18s ease;
+}
+
+.lang-switch:hover { border-color: var(--gold); color: var(--ink); }
+
+/* 窄屏顶栏：英文品牌名较长，会把语言切换按钮挤出屏幕。
+   收紧字号与内边距，并收起与页首按钮重复的「下载」项。 */
+@media (max-width: 480px) {
+  .topbar { gap: 8px; }
+  .brand { font-size: 15px; min-width: 0; }
+  .brand img { width: 26px; height: 26px; }
+  .topnav { gap: 2px; }
+  .topnav a { font-size: 13.5px; padding: 6px 8px; }
+  .topnav a[href$="#android"] { display: none; }
+  .lang-switch { padding: 6px 10px; font-size: 12.5px; }
+}
+
+/* ── layout ──────────────────────────────────────────────────────── */
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-left));
+}
+
+/* ── hero ────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* 只给上下内边距：用简写会覆盖 .wrap 的左右内边距，手机上长段落会贴边 */
+  padding-top: 84px;
+  padding-bottom: 56px;
+  text-align: center;
+  /* faint repeating watermark behind the hero — on brand for a watermark app.
+     Tiled as an SVG so no rotated text can be clipped at the section edges. */
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='170'%3E%3Ctext x='-40' y='95' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='4' fill='%230d1a2b' fill-opacity='0.055' transform='rotate(-18 165 85)'%3EPASSWORD MASTER%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.hero .app-icon {
+  width: 108px;
+  height: 108px;
+  border-radius: 26px;
+  box-shadow: 0 20px 44px -18px rgba(13, 26, 43, .55), 0 2px 0 rgba(255, 255, 255, .6) inset;
+}
+
+.hero h1 {
+  margin-top: 26px;
+  font-size: clamp(34px, 6vw, 52px);
+  line-height: 1.14;
+  letter-spacing: -.028em;
+  font-weight: 700;
+}
+
+.hero .latin {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero .tagline {
+  margin-top: 18px;
+  font-size: clamp(19px, 2.6vw, 23px);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -.01em;
+}
+
+.hero .lede {
+  margin: 16px auto 0;
+  max-width: 620px;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.hero .meta {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  font-size: 13.5px;
+  color: var(--muted);
+  letter-spacing: .04em;
+}
+
+/* 每个条目单独成块，窄屏时在条目之间换行，而不是把「12 种语言」拆开 */
+.hero .meta > span { white-space: nowrap; }
+
+.cta-row {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 13px 26px;
+  border-radius: 999px;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.btn-primary {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 14px 30px -16px rgba(13, 26, 43, .8);
+}
+
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 18px 34px -16px rgba(13, 26, 43, .85); }
+
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+/* 带图标的主按钮（App Store / APK 两个平台并列） */
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-store svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+/* 窄屏：两个平台按钮各占一行，两个次级链接并排一行，
+   避免出现「第一个按钮独占一行、最后一个被挤到第三行」的参差 */
+@media (max-width: 560px) {
+  .cta-row { gap: 10px; }
+  .cta-row .btn-store { flex: 1 1 100%; justify-content: center; }
+  .cta-row .btn-ghost { flex: 1 1 0; text-align: center; }
+}
+
+/* ── screenshots ─────────────────────────────────────────────────── */
+.shots {
+  padding: 26px 0 8px;
+}
+
+.shots-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.shots-row img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  background: var(--navy);
+}
+
+.shots-note {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* ── sections ────────────────────────────────────────────────────── */
+section { padding: 56px 0; }
+
+.section-head { text-align: center; margin-bottom: 34px; }
+
+.section-head h2 {
+  font-size: clamp(24px, 3.4vw, 32px);
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+
+.section-head p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 22px 22px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.card .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  color: #8a6428;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 16.5px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.card p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* ── privacy band ────────────────────────────────────────────────── */
+.band {
+  background: var(--navy);
+  color: #f4f1ea;
+  border-radius: 26px;
+  padding: 46px 34px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+
+.band h2 { font-size: clamp(22px, 3.2vw, 30px); letter-spacing: -.02em; }
+
+.band p {
+  margin: 14px auto 0;
+  max-width: 640px;
+  color: #c5ccd7;
+  font-size: 15.5px;
+}
+
+.band .points {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.band .points span {
+  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #e7e3da;
+}
+
+/* ── android download ───────────────────────────────────────────── */
+.android { padding-top: 10px; scroll-margin-top: 76px; }
+
+/* 锚点只有一个 #android，iOS 用户点「下载」也落在这里，先给一条 App Store 出口 */
+.ios-hint {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.ios-hint a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--gold);
+}
+
+.ios-hint a:hover { color: var(--gold); }
+
+.android-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 26px 34px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow);
+}
+
+.android-card .apk-info { flex: 1 1 340px; min-width: 0; }
+
+.android-card h2 {
+  font-size: clamp(21px, 3vw, 27px);
+  letter-spacing: -.02em;
+  font-weight: 700;
+}
+
+.android-card .apk-info > p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  max-width: 460px;
+}
+
+.android-card .specs {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.android-card .specs > span {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.android-card .apk-action {
+  flex: 0 0 auto;
+  text-align: center;
+}
+
+.android-card .apk-action .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.android-card .apk-action .btn svg { width: 17px; height: 17px; }
+
+.android-card .apk-action .hint {
+  margin-top: 11px;
+  font-size: 12.5px;
+  color: var(--muted);
+  letter-spacing: .01em;
+}
+
+.install {
+  margin: 22px 0 0;
+  padding: 22px 26px;
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+}
+
+.install h3 {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+.install ol {
+  margin: 10px 0 0 20px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.install li { margin-top: 6px; }
+
+.install .checksum {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.install code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: rgba(13, 26, 43, .05);
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+/* ── footer ──────────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 56px;
+  padding: 32px 0 46px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+footer .foot-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+
+footer a { text-decoration: none; color: var(--ink-soft); }
+footer a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ── document pages (support / privacy) ──────────────────────────── */
+.doc {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 46px max(20px, env(safe-area-inset-left)) 24px;
+}
+
+.doc .doc-head { border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 8px; }
+
+.doc h1 {
+  font-size: clamp(27px, 4.6vw, 36px);
+  letter-spacing: -.024em;
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.doc .dates {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  letter-spacing: .02em;
+}
+
+.doc h2 {
+  margin: 38px 0 12px;
+  font-size: 19.5px;
+  font-weight: 650;
+  letter-spacing: -.012em;
+  scroll-margin-top: 76px;
+}
+
+.doc h3 {
+  margin: 22px 0 8px;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.doc p { margin-top: 12px; color: var(--ink-soft); }
+
+.doc ul, .doc ol { margin: 12px 0 0 22px; color: var(--ink-soft); }
+
+.doc li { margin-top: 8px; }
+
+.doc li > ul { margin-top: 6px; }
+
+.doc strong { color: var(--ink); font-weight: 640; }
+
+.doc a { color: #8a6428; text-decoration: none; border-bottom: 1px solid rgba(201, 154, 78, .45); }
+
+.doc a:hover { border-bottom-color: var(--gold); }
+
+.doc code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13.5px;
+  background: rgba(13, 26, 43, .05);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.lead {
+  font-size: 17.5px;
+  color: var(--ink-soft);
+}
+
+.callout {
+  margin-top: 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--gold-soft);
+  border: 1px solid #e7d5b4;
+  color: #5c4526;
+  font-size: 15px;
+}
+
+.faq {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 4px 20px;
+  margin-top: 16px;
+}
+
+.faq details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+.faq details:last-child { border-bottom: none; }
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 620;
+  font-size: 15.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq details[open] summary::after { content: "−"; }
+
+.faq p { margin: 10px 0 4px; font-size: 14.5px; }
+
+/* ── responsive ──────────────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .features { grid-template-columns: repeat(2, 1fr); }
+  .shots-row { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
+  .topbar { padding: 12px 16px; }
+  .topnav a { padding: 6px 8px; font-size: 13.5px; }
+  .hero { padding-top: 64px; padding-bottom: 40px; }
+  .hero .app-icon { width: 88px; height: 88px; border-radius: 21px; }
+  .features { grid-template-columns: 1fr; }
+  .shots-row { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+  .band { padding: 34px 22px; border-radius: 20px; }
+  section { padding: 44px 0; }
+  .doc { padding-top: 34px; }
+  .android-card { padding: 22px 20px; border-radius: 20px; gap: 20px; }
+  .android-card .apk-action { width: 100%; }
+  .android-card .apk-action .btn { width: 100%; justify-content: center; }
+  .install { padding: 18px 18px; }
+  .install ol { margin-left: 18px; }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1119;
+    --surface: #131b26;
+    --ink: #eef1f5;
+    --ink-soft: #b9c1cc;
+    --muted: #8b94a2;
+    --line: #232d3b;
+    --gold-soft: #2c2418;
+  }
+  .topbar { background: rgba(11, 17, 25, .82); border-bottom-color: rgba(35, 45, 59, .8); }
+  .hero {
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='330' height='170'%3E%3Ctext x='-40' y='95' font-family='Helvetica,Arial,sans-serif' font-size='17' font-weight='700' letter-spacing='4' fill='%23ffffff' fill-opacity='0.05' transform='rotate(-18 165 85)'%3EPASSWORD MASTER%3C/text%3E%3C/svg%3E");
+  }
+  .brand img { box-shadow: 0 2px 10px -3px rgba(0, 0, 0, .9); }
+  .btn-primary { background: #f0eae0; color: #101a26; }
+  .btn-ghost { background: var(--surface); }
+  .card .num { color: #e6c98d; }
+  .doc a { color: #dfb974; }
+  .callout { background: #241d13; border-color: #3d3018; color: #e3d3b3; }
+}
