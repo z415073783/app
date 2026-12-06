@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>余墨 - AI 笔记与智能总结</title>
+    <meta name="description" content="余墨官方站：AI 笔记、周期总结、待办清单与写作统计。iPhone / iPad 版可在 App Store 获取，Android 版可直接下载 APK 安装，两端可通过 WebDAV 同步互通。">
+    <link rel="icon" href="assets/icon.png">
     <style>
         * {
             margin: 0;
@@ -122,6 +124,79 @@
         .footer .contact {
             margin-top: 12px;
         }
+        .hero-actions {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s ease;
+        }
+        .hero-btn.primary { background: #fff; color: #4a1a6c; }
+        .hero-btn.primary:hover { background: #f0e8fb; }
+        .hero-btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.75); }
+        .hero-btn.ghost:hover { background: rgba(255,255,255,.14); }
+        .hero-meta { margin-top: 14px; font-size: 13px; opacity: .88; }
+        .download-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 2px 14px rgba(74,26,108,.08);
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        .download-card img { width: 64px; height: 64px; border-radius: 14px; }
+        .download-card h3 { font-size: 19px; color: #4a1a6c; margin-bottom: 8px; }
+        .download-card p { font-size: 14px; color: #555; }
+        .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .specs span {
+            background: #f0e8fb; color: #4a1a6c;
+            padding: 4px 12px; border-radius: 20px; font-size: 12px;
+        }
+        .download-action { grid-column: 1 / -1; margin-top: 4px; }
+        .dl-btn {
+            display: inline-block; background: #6e2e9e; color: #fff;
+            padding: 12px 28px; border-radius: 999px;
+            font-size: 16px; font-weight: 600; text-decoration: none;
+        }
+        .dl-btn:hover { background: #4a1a6c; }
+        .dl-hint { font-size: 12px; color: #888; margin-top: 8px; }
+        .install {
+            margin-top: 18px; background: #fff; border-radius: 16px;
+            padding: 24px 26px; box-shadow: 0 2px 14px rgba(74,26,108,.08);
+            font-size: 14px; color: #555;
+        }
+        .install h3 { color: #4a1a6c; font-size: 17px; margin-bottom: 10px; }
+        .install ol { margin-left: 20px; }
+        .install li { margin: 6px 0; }
+        .checksum { margin-top: 14px; font-size: 12px; color: #777; word-break: break-all; }
+        .checksum code { color: #4a1a6c; background: #f5f0fa; padding: 2px 6px; border-radius: 4px; }
+        .shots {
+            display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px;
+            scroll-snap-type: x mandatory;
+        }
+        .shots img {
+            width: 200px; flex: 0 0 200px; border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12); scroll-snap-align: start;
+        }
+        .shots-note { text-align: center; font-size: 13px; color: #888; }
+        @media (max-width: 560px) {
+            .hero .app-name { font-size: 34px; }
+            .download-card { grid-template-columns: 1fr; }
+            .download-card img { width: 56px; height: 56px; }
+        }
     </style>
 </head>
 <body>
@@ -129,16 +204,57 @@
     <div class="hero">
         <div class="app-name">余墨</div>
         <div class="slogan">AI 驱动的笔记、总结与待办，让记录更有价值</div>
+        <div class="hero-actions">
+            <a class="hero-btn primary" href="#download">↓ 下载 Android 版</a>
+            <a class="hero-btn ghost" href="zh-Hans/support">使用帮助</a>
+        </div>
+        <div class="hero-meta">iPhone · iPad（App Store）　|　Android 8.0 及以上（APK 直装）　|　WebDAV 双端互通</div>
         <div class="lang-switch"><a href="en/">English</a></div>
     </div>
 
     <div class="container">
         <p class="intro">
             余墨是一款集笔记管理、AI 智能总结、待办清单与数据洞察于一体的效率工具。
-            支持 iCloud 同步、小组件与分享扩展，随时随地记录与回顾。
+            iOS 版支持 iCloud 同步、小组件与分享扩展；Android 版可通过 WebDAV 与 iOS 版共用同一份数据，随时随地记录与回顾。
         </p>
 
-        <h2 class="section-title">核心功能</h2>
+        <h2 class="section-title" id="download">下载安装</h2>
+        <div class="download-card">
+            <img src="assets/icon.png" alt="余墨应用图标">
+            <div>
+                <h3>Android 版 · 直接下载</h3>
+                <p>与 iOS 版一致的五标签结构与主要流程：笔记与富文本 / Markdown 编辑、多级笔记本、待办聚合、AI 周期总结与写作助手、写作统计、隐私锁与本地备份；支持 WebDAV 同步，目录与数据格式和 iOS 版完全一致，两端可读写同一份笔记。不需要 Google Play，下载 APK 即可安装。</p>
+                <div class="specs">
+                    <span>v1.0.0</span><span>11 MB</span><span>Android 8.0 及以上</span>
+                    <span>与 iOS 版数据互通</span><span>无广告</span>
+                </div>
+            </div>
+            <div class="download-action">
+                <a class="dl-btn" href="assets/download/aisummary-1.0.0.apk" type="application/vnd.android.package-archive" download>↓ 下载 APK</a>
+                <p class="dl-hint">v1.0.0 · 官方签名 · 内测版默认开放 AI 功能额度，正式上架 Google Play 后将接入订阅</p>
+            </div>
+        </div>
+        <div class="install">
+            <h3>安装三步</h3>
+            <ol>
+                <li>用手机浏览器打开本页，点上面的按钮下载 APK（约 11 MB）。</li>
+                <li>在通知栏或「文件」里打开下载好的文件，允许「安装未知应用」；若 Play 保护机制提示「未知开发者」，选择「仍要安装」—— 安装包由我们自己的证书签名，可对照下方 SHA-256 校验。</li>
+                <li>打开应用即可使用。如需与 iPhone / iPad 互通，在「设置 → WebDAV 同步」中填写与 iOS 版相同的服务器地址、账号与目录。</li>
+            </ol>
+            <p class="checksum">SHA-256：<code>a605410ac88e4c8ca967a555e5cab854115b989826e2b080ea21a09fdc740cf5</code></p>
+        </div>
+
+        <h2 class="section-title" style="margin-top:48px;">Android 版实机截图</h2>
+        <div class="shots">
+            <img src="assets/shot-1_notes.png" alt="笔记列表" loading="lazy">
+            <img src="assets/shot-2_editor.png" alt="笔记编辑器" loading="lazy">
+            <img src="assets/shot-3_summary.png" alt="AI 总结" loading="lazy">
+            <img src="assets/shot-4_stats.png" alt="写作统计" loading="lazy">
+            <img src="assets/shot-5_settings.png" alt="设置页" loading="lazy">
+        </div>
+        <p class="shots-note">笔记列表 · 编辑器 · AI 总结 · 写作统计 · 设置</p>
+
+        <h2 class="section-title" style="margin-top:48px;">核心功能</h2>
         <div class="feature-grid">
             <div class="feature-card">
                 <div class="icon">📝</div>
@@ -172,8 +288,8 @@
             </div>
             <div class="feature-card">
                 <div class="icon">☁️</div>
-                <h3>iCloud 同步</h3>
-                <p>笔记、总结与图片自动同步到 iCloud，多设备无缝衔接。</p>
+                <h3>多端同步</h3>
+                <p>iOS 版自动同步到 iCloud；Android 版通过 WebDAV 读写同一份笔记，与 iPhone / iPad 无缝衔接。</p>
             </div>
             <div class="feature-card">
                 <div class="icon">🔔</div>
@@ -191,12 +307,13 @@
         </div>
 
         <div class="privacy-box">
-            🔒 <strong>隐私说明：</strong>笔记数据默认保存在本机，可选 iCloud 同步；使用 AI 功能时，相关文本会经我们的服务器转发至 AI 服务商处理，我们的服务器不记录笔记内容。详见<a href="zh-Hans/privacy">隐私政策</a>。
+            🔒 <strong>隐私说明：</strong>笔记数据默认保存在本机；iOS 版可选 iCloud 同步，Android 版可选 WebDAV 同步（数据只写入你自己的服务器）。使用 AI 功能时，相关文本会经我们的服务器转发至 AI 服务商处理，我们的服务器不记录笔记内容。详见<a href="zh-Hans/privacy">隐私政策</a>。
         </div>
     </div>
 
     <div class="footer">
         <div>
+            <a href="#download">Android 下载</a>
             <a href="zh-Hans/support">技术支持</a>
             <a href="zh-Hans/privacy">隐私政策</a>
             <a href="en/">English</a>

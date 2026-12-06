@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yumor - AI Notes & Smart Summaries</title>
+    <meta name="description" content="Official site for Yumor: AI notes, periodic summaries, to-do lists and writing insights. Get the iPhone / iPad edition on the App Store, or download the Android APK directly; both editions share data over WebDAV.">
+    <link rel="icon" href="../assets/icon.png">
     <style>
         * {
             margin: 0;
@@ -122,6 +124,79 @@
         .footer .contact {
             margin-top: 12px;
         }
+        .hero-actions {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .15s ease;
+        }
+        .hero-btn.primary { background: #fff; color: #4a1a6c; }
+        .hero-btn.primary:hover { background: #f0e8fb; }
+        .hero-btn.ghost { color: #fff; border: 1px solid rgba(255,255,255,.75); }
+        .hero-btn.ghost:hover { background: rgba(255,255,255,.14); }
+        .hero-meta { margin-top: 14px; font-size: 13px; opacity: .88; }
+        .download-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 26px;
+            box-shadow: 0 2px 14px rgba(74,26,108,.08);
+            display: grid;
+            grid-template-columns: 64px 1fr;
+            gap: 18px;
+            align-items: start;
+        }
+        .download-card img { width: 64px; height: 64px; border-radius: 14px; }
+        .download-card h3 { font-size: 19px; color: #4a1a6c; margin-bottom: 8px; }
+        .download-card p { font-size: 14px; color: #555; }
+        .specs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        .specs span {
+            background: #f0e8fb; color: #4a1a6c;
+            padding: 4px 12px; border-radius: 20px; font-size: 12px;
+        }
+        .download-action { grid-column: 1 / -1; margin-top: 4px; }
+        .dl-btn {
+            display: inline-block; background: #6e2e9e; color: #fff;
+            padding: 12px 28px; border-radius: 999px;
+            font-size: 16px; font-weight: 600; text-decoration: none;
+        }
+        .dl-btn:hover { background: #4a1a6c; }
+        .dl-hint { font-size: 12px; color: #888; margin-top: 8px; }
+        .install {
+            margin-top: 18px; background: #fff; border-radius: 16px;
+            padding: 24px 26px; box-shadow: 0 2px 14px rgba(74,26,108,.08);
+            font-size: 14px; color: #555;
+        }
+        .install h3 { color: #4a1a6c; font-size: 17px; margin-bottom: 10px; }
+        .install ol { margin-left: 20px; }
+        .install li { margin: 6px 0; }
+        .checksum { margin-top: 14px; font-size: 12px; color: #777; word-break: break-all; }
+        .checksum code { color: #4a1a6c; background: #f5f0fa; padding: 2px 6px; border-radius: 4px; }
+        .shots {
+            display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 14px;
+            scroll-snap-type: x mandatory;
+        }
+        .shots img {
+            width: 200px; flex: 0 0 200px; border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12); scroll-snap-align: start;
+        }
+        .shots-note { text-align: center; font-size: 13px; color: #888; }
+        @media (max-width: 560px) {
+            .hero .app-name { font-size: 34px; }
+            .download-card { grid-template-columns: 1fr; }
+            .download-card img { width: 56px; height: 56px; }
+        }
     </style>
 </head>
 <body>
@@ -129,16 +204,57 @@
     <div class="hero">
         <div class="app-name">Yumor</div>
         <div class="slogan">AI-powered notes, summaries, and to-dos — make every record count</div>
+        <div class="hero-actions">
+            <a class="hero-btn primary" href="#download">↓ Download for Android</a>
+            <a class="hero-btn ghost" href="support">Get help</a>
+        </div>
+        <div class="hero-meta">iPhone · iPad (App Store)&nbsp; | &nbsp;Android 8.0+ (APK)&nbsp; | &nbsp;WebDAV sync across both editions</div>
         <div class="lang-switch"><a href="../">中文</a></div>
     </div>
 
     <div class="container">
         <p class="intro">
             Yumor is an all-in-one productivity app for note-taking, AI summaries, to-do lists, and insights.
-            With iCloud sync, widgets, and a share extension, capture and review anywhere.
+            The iOS edition offers iCloud sync, widgets, and a share extension; the Android edition can read and write the same notes over WebDAV, so your records travel with you.
         </p>
 
-        <h2 class="section-title">Key Features</h2>
+        <h2 class="section-title" id="download">Download &amp; Install</h2>
+        <div class="download-card">
+            <img src="../assets/icon.png" alt="Yumor app icon">
+            <div>
+                <h3>Android edition · direct download</h3>
+                <p>The same five-tab layout and core flows as the iOS app: notes with rich-text / Markdown editing, nested notebooks, aggregated to-dos, AI periodic summaries and a writing assistant, writing statistics, an app-lock PIN and local backups. WebDAV sync uses the same folder layout and file format as the iOS edition, so both editions work on one shared set of notes. No Google Play needed — download the APK and install it.</p>
+                <div class="specs">
+                    <span>v1.0.0</span><span>11 MB</span><span>Android 8.0+</span>
+                    <span>Shares data with iOS</span><span>No ads</span>
+                </div>
+            </div>
+            <div class="download-action">
+                <a class="dl-btn" href="../assets/download/aisummary-1.0.0.apk" type="application/vnd.android.package-archive" download>↓ Download APK</a>
+                <p class="dl-hint">v1.0.0 · officially signed · the beta build opens the AI allowance by default; subscriptions will be added for the Google Play release</p>
+            </div>
+        </div>
+        <div class="install">
+            <h3>Three steps to install</h3>
+            <ol>
+                <li>Open this page in your phone's browser and tap the button above — the file is about 11 MB.</li>
+                <li>Open the downloaded file from your notifications or Files app and allow installing unknown apps. If Play Protect says the developer is unrecognised, choose "Install anyway" — the package is signed with our own certificate, and you can verify it against the SHA-256 below.</li>
+                <li>Open the app and start writing. To sync with iPhone / iPad, enter the same WebDAV server, credentials, and folder in Settings → WebDAV Sync as on the iOS edition.</li>
+            </ol>
+            <p class="checksum">SHA-256: <code>a605410ac88e4c8ca967a555e5cab854115b989826e2b080ea21a09fdc740cf5</code></p>
+        </div>
+
+        <h2 class="section-title" style="margin-top:48px;">Screenshots from the Android build</h2>
+        <div class="shots">
+            <img src="../assets/shot-1_notes.png" alt="Notes list" loading="lazy">
+            <img src="../assets/shot-2_editor.png" alt="Note editor" loading="lazy">
+            <img src="../assets/shot-3_summary.png" alt="AI summary" loading="lazy">
+            <img src="../assets/shot-4_stats.png" alt="Writing statistics" loading="lazy">
+            <img src="../assets/shot-5_settings.png" alt="Settings" loading="lazy">
+        </div>
+        <p class="shots-note">Notes · Editor · AI Summary · Statistics · Settings</p>
+
+        <h2 class="section-title" style="margin-top:48px;">Key Features</h2>
         <div class="feature-grid">
             <div class="feature-card">
                 <div class="icon">📝</div>
@@ -172,8 +288,8 @@
             </div>
             <div class="feature-card">
                 <div class="icon">☁️</div>
-                <h3>iCloud Sync</h3>
-                <p>Notes, summaries, and images sync via iCloud across your devices.</p>
+                <h3>Sync Across Devices</h3>
+                <p>The iOS edition syncs via iCloud; the Android edition reads and writes the same notes over WebDAV alongside iPhone / iPad.</p>
             </div>
             <div class="feature-card">
                 <div class="icon">🔔</div>
@@ -191,12 +307,13 @@
         </div>
 
         <div class="privacy-box">
-            🔒 <strong>Privacy:</strong> Notes are stored on your device by default, with optional iCloud sync. AI features send relevant text to an AI provider via our server for processing; our server does not record note content. See our <a href="privacy">Privacy Policy</a>.
+            🔒 <strong>Privacy:</strong> Notes are stored on your device by default. The iOS edition offers optional iCloud sync; the Android edition offers optional WebDAV sync (data goes only to your own server). AI features send relevant text to an AI provider via our server for processing; our server does not record note content. See our <a href="privacy">Privacy Policy</a>.
         </div>
     </div>
 
     <div class="footer">
         <div>
+            <a href="#download">Android Download</a>
             <a href="support">Support</a>
             <a href="privacy">Privacy Policy</a>
             <a href="../">中文</a>
