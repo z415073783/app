@@ -97,6 +97,18 @@ html[data-lang="en"] .lang-zh { display: none !important; }
 
 .lang-switch:hover { border-color: var(--gold); color: var(--ink); }
 
+/* 窄屏顶栏：英文品牌名较长，会把语言切换按钮挤出屏幕。
+   收紧字号与内边距，并收起与页首按钮重复的「下载」项。 */
+@media (max-width: 480px) {
+  .topbar { gap: 8px; }
+  .brand { font-size: 15px; min-width: 0; }
+  .brand img { width: 26px; height: 26px; }
+  .topnav { gap: 2px; }
+  .topnav a { font-size: 13.5px; padding: 6px 8px; }
+  .topnav a[href$="#android"] { display: none; }
+  .lang-switch { padding: 6px 10px; font-size: 12.5px; }
+}
+
 /* ── layout ──────────────────────────────────────────────────────── */
 .wrap {
   max-width: var(--max);
@@ -204,6 +216,23 @@ html[data-lang="en"] .lang-zh { display: none !important; }
 }
 
 .btn-ghost:hover { border-color: var(--gold); transform: translateY(-1px); }
+
+/* 带图标的主按钮（App Store / APK 两个平台并列） */
+.btn-store {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn-store svg { width: 17px; height: 17px; flex: 0 0 auto; }
+
+/* 窄屏：两个平台按钮各占一行，两个次级链接并排一行，
+   避免出现「第一个按钮独占一行、最后一个被挤到第三行」的参差 */
+@media (max-width: 560px) {
+  .cta-row { gap: 10px; }
+  .cta-row .btn-store { flex: 1 1 100%; justify-content: center; }
+  .cta-row .btn-ghost { flex: 1 1 0; text-align: center; }
+}
 
 /* ── screenshots ─────────────────────────────────────────────────── */
 .shots {
@@ -330,6 +359,23 @@ section { padding: 56px 0; }
 
 /* ── android download ───────────────────────────────────────────── */
 .android { padding-top: 10px; scroll-margin-top: 76px; }
+
+/* 锚点只有一个 #android，iOS 用户点「下载」也落在这里，先给一条 App Store 出口 */
+.ios-hint {
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
+.ios-hint a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--gold);
+}
+
+.ios-hint a:hover { color: var(--gold); }
 
 .android-card {
   display: flex;
