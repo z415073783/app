@@ -20,8 +20,20 @@
       <li id="css-status">CSS <strong>未生效</strong></li>
       <li>JS <strong id="js-status">未执行</strong></li>
       <li>图片 <strong id="img-status">加载中</strong></li>
+      <li>WebP <strong id="webp-status">加载中</strong></li>
       <li>离线包标记 <strong id="marker-status">未注入</strong></li>
     </ul>
+    <!--
+      WebP 探针（见 MCH5OfflineConfiguration.originOnlyResourceExtensions，默认 ["webp"]）。
+      用**相对路径**引用：主文档命中离线包后它会继承 simpleh5:// 进 handler，
+      而 SDK 对这类后缀一律回源——所以主文档命中时，这里应当显示**线上那张**（绿 ✓ 128px）。
+      若显示成离线包里那张（红 ✗ 96px），说明过滤没生效。
+      判定用的是 naturalWidth（128 / 96），不依赖肉眼看图；CSS 里固定渲染成 96px。
+    -->
+    <div class="webp-probe">
+      <img id="webp-probe" src="./assets/probe.webp" alt="WebP 来源探针" />
+      <p class="webp-hint" id="webp-hint">WebP 探针：等待判定…</p>
+    </div>
     <!-- 图标随判定结果切换：未命中时不能还是个绿勾，否则「未命中」+绿勾是矛盾信号。 -->
     <div class="mark" id="mark" aria-hidden="true"></div>
     <p class="meta">location: <code id="loc"></code></p>

@@ -108,6 +108,31 @@ strong.warn { color: #fbbf24; }
   word-break: break-all;
 }
 
+/* WebP 探针：图片 + 一行说明。说明文本由 JS 填，别在这里写死结论。 */
+.webp-probe {
+  margin: 0 0 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(94, 234, 212, 0.06);
+  border: 1px solid rgba(94, 234, 212, 0.18);
+}
+
+.webp-probe img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.webp-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #b7c5ce;
+}
+
 code {
   color: #f8fafc;
 }

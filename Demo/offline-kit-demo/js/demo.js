@@ -87,6 +87,58 @@
   };
   probeImg.src = './assets/mark.png';
 
+  // WebP 探针：SDK 默认把 .webp 排除在本地命中之外（originOnlyResourceExtensions），
+  // 于是这张图**应当来自线上**。两份文件刻意做成可分辨的：
+  //   线上（GitHub Pages / 回源）128×128 绿底 ✓ ；离线包里 96×96 红底 ✗。
+  // 判据用 naturalWidth，不依赖肉眼看图；img-status 那行验的是链路完整性，两者别混。
+  var webpImg = document.getElementById('webp-probe');
+  var webpStatus = document.getElementById('webp-status');
+  var webpHint = document.getElementById('webp-hint');
+  function setWebp(text, cls, hint) {
+    if (webpStatus) {
+      webpStatus.textContent = text;
+      webpStatus.className = cls;
+    }
+    if (webpHint) webpHint.textContent = hint;
+  }
+  if (webpImg) {
+    var reportWebp = function () {
+      var width = webpImg.naturalWidth;
+      if (width === 96) {
+        // 只有这一种是**确定性结论**：主文档命中与否都可能读到包里的那份，一律说明过滤没生效。
+        setWebp('本地包（过滤未生效）', 'warn',
+          'WebP 探针：96px 红底 ✗ = 读了本地离线包。说明 originOnlyResourceExtensions '
+          + '没有生效（或包里那份比线上先命中），需要检查配置。');
+      } else if (width === 128) {
+        // 线上那张。但「来自线上」只有在主文档已命中时才能证明是过滤带来的——
+        // 整页走 https 时它当然也来自线上，那时什么都不能证明。
+        if (isCustomScheme) {
+          setWebp('线上（过滤生效）', 'ok',
+            'WebP 探针：128px 绿底 ✓ = 来自线上，而本页主文档已命中离线包。'
+            + '这正是 .webp 被过滤掉、走回源的预期结果。');
+        } else {
+          setWebp('线上（本页未命中，无法判定）', 'warn',
+            'WebP 探针：128px 绿底 ✓ = 来自线上。但本页主文档本身就没命中离线包，'
+            + '这张图走线上是理所当然的，不能据此判断过滤是否生效。'
+            + '先把页面弄成命中状态（标题为绿色「离线包已命中本地」）再看这里。');
+        }
+      } else {
+        setWebp('尺寸异常 ' + width + 'px', 'warn',
+          'WebP 探针：拿到 ' + width + 'px，既不是线上的 128 也不是包里的 96。'
+          + '可能命中了旧版本的包，或线上文件被换掉了。');
+      }
+    };
+    if (webpImg.complete && webpImg.naturalWidth > 0) {
+      reportWebp();
+    } else {
+      webpImg.addEventListener('load', reportWebp);
+      webpImg.addEventListener('error', function () {
+        setWebp('加载失败', 'warn',
+          'WebP 探针：图片加载失败。先确认 assets/probe.webp 已随页面一起发布（线上与包内都要有）。');
+      });
+    }
+  }
+
   var mark = document.getElementById('mark');
   if (mark) {
     if (isCustomScheme) {
