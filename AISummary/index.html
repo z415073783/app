@@ -238,15 +238,15 @@
             <img src="assets/icon.png" alt="余墨应用图标">
             <div>
                 <h3>Android 版 · 直接下载</h3>
-                <p>1.1.1 修复了 SMB 同步在正式包里完全连不上的问题（NT hash 所需的 MD4 被混淆裁剪），并让「测试连接」变成分步诊断。1.1.0 起界面按 iOS 版逐层还原：系统分组卡片、iOS 字号体系、大标题与内联标题切换、分段控件、胶囊按钮、底部操作表与 49pt 标签栏，深浅色都跟随系统。功能与 iOS 版一致：笔记与富文本 / Markdown 编辑、多级笔记本、待办聚合、AI 周期总结与写作助手、写作统计、隐私锁与本地备份。同步只保留 SMB（群晖 / Windows 共享 / Samba），数据写入共享目录下的 com.lianzeng.AISummary 子目录，与 iOS 版共用同一份远端数据。不需要 Google Play，下载 APK 即可安装。</p>
+                <p>1.1.2 让同步在退到后台或息屏后继续跑完，并在通知栏显示进度；1.1.1 修复了 SMB 同步在正式包里完全连不上的问题（NT hash 所需的 MD4 被混淆裁剪），并让「测试连接」变成分步诊断。1.1.0 起界面按 iOS 版逐层还原：系统分组卡片、iOS 字号体系、大标题与内联标题切换、分段控件、胶囊按钮、底部操作表与 49pt 标签栏，深浅色都跟随系统。功能与 iOS 版一致：笔记与富文本 / Markdown 编辑、多级笔记本、待办聚合、AI 周期总结与写作助手、写作统计、隐私锁与本地备份。同步只保留 SMB（群晖 / Windows 共享 / Samba），数据写入共享目录下的 com.lianzeng.AISummary 子目录，与 iOS 版共用同一份远端数据。不需要 Google Play，下载 APK 即可安装。</p>
                 <div class="specs">
-                    <span>v1.1.1</span><span>4.3 MB</span><span>Android 8.0 及以上</span>
+                    <span>v1.1.2</span><span>4.3 MB</span><span>Android 8.0 及以上</span>
                     <span>与 iOS 版数据互通</span><span>无广告</span>
                 </div>
             </div>
             <div class="download-action">
-                <a class="dl-btn" href="assets/download/aisummary-1.1.1.apk" type="application/vnd.android.package-archive" download>↓ 下载 APK</a>
-                <p class="dl-hint">v1.1.1 · 官方签名 · 内测版已上调 AI 额度（首次使用需在「设置 → AI」同意授权），正式上架 Google Play 后将接入订阅<br>1.1.1 更新：修复 SMB 在正式包里完全连不上（NTLM 认证所需的 MD4 被混淆裁剪）；地址输入自动纠正（带 smb://、内嵌端口、UNC 写法都能用）；协议自动回退 SMB3.1.1 → 3.0.2 → 2.1 → SMB1；「测试连接」改为分步诊断（地址 / 端口 / 登录 / 共享 / 目录 / 写入）；修复子目录列不出来、保存后同步被取消<br>1.1.0 更新：整体重构，界面按 iOS 版深度还原；同步只保留 SMB，与 iOS 版共用同一份远端数据</p>
+                <a class="dl-btn" href="assets/download/aisummary-1.1.2.apk" type="application/vnd.android.package-archive" download>↓ 下载 APK</a>
+                <p class="dl-hint">v1.1.2 · 官方签名 · 内测版已上调 AI 额度（首次使用需在「设置 → AI」同意授权），正式上架 Google Play 后将接入订阅<br>1.1.2 更新：同步进行中退到后台或息屏后，会继续把这一轮同步跑完（前台服务 + 唤醒锁），并在通知栏显示同步进度；Android 13+ 首次启用同步会询问通知权限（拒绝不影响同步）。<br>1.1.1 更新：修复 SMB 在正式包里完全连不上（NTLM 认证所需的 MD4 被混淆裁剪）；地址输入自动纠正（带 smb://、内嵌端口、UNC 写法都能用）；协议自动回退 SMB3.1.1 → 3.0.2 → 2.1 → SMB1；「测试连接」改为分步诊断（地址 / 端口 / 登录 / 共享 / 目录 / 写入）；修复子目录列不出来、保存后同步被取消<br>1.1.0 更新：整体重构，界面按 iOS 版深度还原；同步只保留 SMB，与 iOS 版共用同一份远端数据</p>
                 <p class="dl-alt">iPhone / iPad 版：<a href="https://apps.apple.com/app/id6801884321">App Store 下载</a></p>
             </div>
         </div>
@@ -257,7 +257,7 @@
                 <li>在通知栏或「文件」里打开下载好的文件，允许「安装未知应用」；若 Play 保护机制提示「未知开发者」，选择「仍要安装」—— 安装包由我们自己的证书签名，可对照下方 SHA-256 校验。</li>
                 <li>打开应用即可使用。如需与 iPhone / iPad 互通，在「设置 → SMB 同步」中填写同一台 NAS / 共享的地址、共享名、账号与密码，两端数据会自动合并。</li>
             </ol>
-            <p class="checksum">SHA-256：<code>d3f60bfc8c948ae8c001958e95f42e59e1d3d17ffa76f4902d89c566dba89f0e</code>（构建于 2026-12-07）</p>
+            <p class="checksum">SHA-256：<code>5c00ea6c97eb04a61ce0a95c47fdbfed8e6df6fd39695174d10c22421932fd48</code>（构建于 2026-12-07）</p>
         </div>
 
         <h2 class="section-title" style="margin-top:48px;">Android 版实机截图</h2>
